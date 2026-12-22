@@ -21,7 +21,7 @@ footer{border-top:1px solid var(--line);padding:14px 4vw;color:#587a89;font:9px 
 @media(max-width:600px){header{padding:0 14px}main{display:flex;flex-direction:column;padding:14px;gap:14px}.center{order:0;width:100%}.left{order:1;display:flex;flex-direction:column;width:100%;gap:14px}.right{order:2;display:flex;flex-direction:column;width:100%;gap:14px}.panel{width:100%;min-width:0}.clock{font-size:clamp(38px,12vw,56px)}.temp{font-size:clamp(42px,14vw,56px)}#reactor{width:min(100%,390px)}.actions{width:100%}.actions button{max-width:100%}footer span:nth-child(2){display:none}}
 </style></head>
 <body>
-<header><div class="brand"><b>◈</b>ORRERY <span class="muted">WEB HUD</span></div><div class="meta">クラウド対応インターフェース　<span id="now">--:--:--</span></div></header>
+<header><div class="brand"><b>◈</b>ORRERY <span class="muted">ウェブHUD</span></div><div class="meta">クラウド対応インターフェース　<span id="now">--:--:--</span></div></header>
 <main>
 <aside class="column left">
 <section class="panel"><h2>ローカル時計</h2><div class="clock" id="clock">--:--</div><div class="date" id="date">----</div></section>
@@ -33,7 +33,7 @@ footer{border-top:1px solid var(--line);padding:14px 4vw;color:#587a89;font:9px 
 <aside class="column right">
 <section class="panel"><h2>気象情報／東京</h2><div class="temp" id="temp">--°</div><div id="weather" class="muted">天気情報を読み込み中</div><div class="row"><span>風速</span><strong id="wind">--</strong></div><div class="forecast" id="forecast"></div></section>
 <section class="panel market"><h2>マーケット情報</h2><div class="row"><span>日経平均株価</span><strong>データ接続が必要</strong></div><div class="row"><span>米ドル／円</span><strong>—</strong></div><div class="row"><span>ナスダック</span><strong>—</strong></div><div class="row"><span>ビットコイン</span><strong>—</strong></div></section>
-<section class="panel"><h2>セッション接続</h2><div class="row"><span>WEB HUD</span><strong>ACTIVE</strong></div><p class="muted">Codexのデスクトップ操作には、別途許可されたローカル接続機能が必要です。</p></section>
+<section class="panel"><h2>セッション接続</h2><div class="row"><span>ウェブHUD</span><strong>稼働中</strong></div><p class="muted">Codexのデスクトップ操作には、別途許可されたローカル接続機能が必要です。</p></section>
 </aside>
 </main><footer><span>ORRERY ウェブ版／初期ビルド</span><span>音声の端末内処理 · 複数端末対応レイアウト</span><span>MITライセンス／公開プロジェクト資料に基づく</span></footer>
 <script>
