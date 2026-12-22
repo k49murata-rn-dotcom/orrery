@@ -18,7 +18,7 @@ button,select,input{background:#0b2635;border:1px solid #28627b;color:var(--a);p
 .temp{font:48px monospace}.forecast{display:flex;gap:5px;margin-top:12px}.forecast span{flex:1;text-align:center;padding:8px 2px;background:#102b3a;color:#7195a4;font:10px monospace}.forecast b{display:block;color:var(--a);margin-top:6px}
 footer{border-top:1px solid var(--line);padding:14px 4vw;color:#587a89;font:9px monospace;display:flex;justify-content:space-between}
 @media(max-width:850px){main{grid-template-columns:1fr 1.4fr}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.center{grid-column:2;grid-row:1}.left{grid-column:1;grid-row:1}}
-@media(max-width:600px){header{padding:0 14px}main{display:flex;flex-direction:column;padding:14px}.center{order:0}.left{order:1;display:grid;grid-template-columns:1fr 1fr}.right{order:2;display:grid;grid-template-columns:1fr 1fr}.left .telemetry{grid-column:1/-1}.right .market{grid-column:1/-1}#reactor{width:min(100%,390px)}footer span:nth-child(2){display:none}}
+@media(max-width:600px){header{padding:0 14px}main{display:flex;flex-direction:column;padding:14px;gap:14px}.center{order:0;width:100%}.left{order:1;display:flex;flex-direction:column;width:100%;gap:14px}.right{order:2;display:flex;flex-direction:column;width:100%;gap:14px}.panel{width:100%;min-width:0}.clock{font-size:clamp(38px,12vw,56px)}.temp{font-size:clamp(42px,14vw,56px)}#reactor{width:min(100%,390px)}.actions{width:100%}.actions button{max-width:100%}footer span:nth-child(2){display:none}}
 </style></head>
 <body>
 <header><div class="brand"><b>◈</b>ORRERY <span class="muted">WEB HUD</span></div><div class="meta">CLOUD-READY INTERFACE　<span id="now">--:--:--</span></div></header>
