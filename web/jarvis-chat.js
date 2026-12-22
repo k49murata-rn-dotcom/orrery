@@ -1,0 +1,7 @@
+(()=>{const root=document.getElementById('jarvis-chat');if(!root)return;const log=root.querySelector('#chat-log'),input=root.querySelector('#chat-input'),send=root.querySelector('#chat-send'),voice=root.querySelector('#chat-voice'),speak=root.querySelector('#chat-speak'),state=root.querySelector('#chat-state');let recognition=null,enabled=true;
+function add(text,who){const p=document.createElement('p');p.className='chat-line '+who;p.textContent=text;log.appendChild(p);log.scrollTop=log.scrollHeight}
+function reply(){const q=input.value.trim();if(!q)return;add(q,'user');input.value='';add('AI接続はまだ設定されていません。安全なサーバー接続を設定すると、ここでJ.A.R.V.I.S.が回答します。','assistant');state.textContent='AIサーバー未接続'}
+send.addEventListener('click',reply);input.addEventListener('keydown',e=>{if(e.key==='Enter')reply()});
+speak.addEventListener('click',()=>{enabled=!enabled;speak.textContent=enabled?'読み上げ：オン':'読み上げ：オフ';if(!enabled)speechSynthesis.cancel()});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){recognition=new SR();recognition.lang='ja-JP';recognition.interimResults=false;recognition.onresult=e=>{input.value=e.results[0][0].transcript;reply()};recognition.onerror=()=>state.textContent='音声入力を利用できません';voice.addEventListener('click',()=>{try{recognition.start();state.textContent='聞き取り中…'}catch(e){state.textContent='音声入力を準備中'}})}else{voice.disabled=true;voice.textContent='音声入力は非対応';}
+})();
