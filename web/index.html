@@ -35,7 +35,24 @@ footer{border-top:1px solid var(--line);padding:14px 4vw;color:#587a89;font:9px 
 <section class="panel market"><h2>市場情報</h2><div class="row"><span>日経平均株価</span><strong>データ接続が必要</strong></div><div class="row"><span>米ドル／円</span><strong>—</strong></div><div class="row"><span>ナスダック</span><strong>—</strong></div><div class="row"><span>ビットコイン</span><strong>—</strong></div></section>
 <section class="panel"><h2>接続状況</h2><div class="row"><span>ウェブ操作画面</span><strong>稼働中</strong></div><p class="muted">Codexをパソコン上で操作するには、別途、許可されたローカル接続機能が必要です。</p></section>
 </aside>
-</main><footer><span>J.A.R.V.I.S. ウェブ版</span><span>音声は端末内で処理 · 複数端末に対応</span><span>MITライセンス／公開資料に基づく</span></footer>
+</main>
+<style>
+#jarvis-chat{width:min(100%,560px);margin:18px auto 0;text-align:left}
+#jarvis-chat .chat-shell{border:1px solid #24536a;background:#071521;padding:14px}
+#jarvis-chat h2{margin-bottom:10px}
+#chat-log{height:170px;overflow:auto;border:1px solid #183b4d;background:#050e17;padding:10px;margin-bottom:10px}
+.chat-line{font-size:12px;line-height:1.6;margin:0 0 9px;padding:8px 10px;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-line.assistant{border-left:2px solid #64e8ff;background:#0c2230;color:#d7f7ff}
+.chat-line.user{margin-left:auto;border-right:2px solid #64e8ff;background:#102b3a;color:#b9f4ff;text-align:right}
+#jarvis-chat .chat-controls{display:flex;gap:7px}
+#chat-input{min-width:0;flex:1;cursor:text}
+#jarvis-chat button{padding:10px}
+#chat-state{font:10px monospace;color:#7195a4;margin-top:9px}
+@media(max-width:600px){#jarvis-chat{width:100%}#chat-log{height:190px}#jarvis-chat .chat-controls{flex-wrap:wrap}#chat-input{flex-basis:100%}}
+</style>
+<section id="jarvis-chat"><div class="chat-shell"><h2>J.A.R.V.I.S. // 会話インターフェース</h2><div id="chat-log" aria-live="polite"><p class="chat-line assistant">こんにちは。J.A.R.V.I.S.の会話画面です。AIサーバー接続待機中です。</p></div><div class="chat-controls"><input id="chat-input" type="text" placeholder="メッセージを入力…" autocomplete="off"><button id="chat-send">送信</button><button id="chat-voice">音声入力</button><button id="chat-speak">読み上げ：オン</button></div><div id="chat-state">AIサーバー未接続 · 音声機能はブラウザー対応状況によります</div></div></section>
+<script src="./jarvis-chat.js"></script>
+<footer><span>J.A.R.V.I.S. ウェブ版</span><span>音声は端末内で処理 · 複数端末に対応</span><span>MITライセンス／公開資料に基づく</span></footer>
 <script>
 const $=id=>document.getElementById(id);function time(){let d=new Date();$('clock').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',hour12:false});$('now').textContent=d.toLocaleTimeString('ja-JP');$('date').textContent=d.toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'})}time();setInterval(time,1000);
 const c=$('reactor'),x=c.getContext('2d');let energy=0,stream,ac,analyser,data,active=false,t=0;function resize(){let r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0)}new ResizeObserver(resize).observe(c);resize();
